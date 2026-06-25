@@ -1,0 +1,50 @@
+/* shared styles grouped together */
+.nav-links a,
+#theme-toggle,
+.contact-links a {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.project-row:hover,
+.project-row:hover .project-glyph,
+.project-row:hover .project-ext,
+.project-glyph {
+  color: var(--accent);
+}
+
+.nav-links a:hover,
+#theme-toggle:hover,
+.contact-links a:hover,
+.scroll-cue:hover,
+.project-row:hover .project-desc,
+.project-row:hover .project-year {
+  color: var(--accent-dim);
+}
+
+.project-list li:last-child,
+.about-list li:last-child {
+  border-bottom: none;
+}
+
+.section h1,
+.section h2,
+footer#contact h2 {
+  font-family: var(--font-secondary);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+
+  width: fit-content;
+  margin: 0 auto 3rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--accent);
+}

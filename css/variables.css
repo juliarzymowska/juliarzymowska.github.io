@@ -1,23 +1,32 @@
-:root {
-  --bg-color: #f9f5d7;
-  --surface-color: #ecece7;
-  --text-primary: #111111;
-  --text-secondary: #444444;
-  --border-color: #111111;
-  --accent-color: #9d0006;
-
-  --font-serif: "Crimson Text", serif;
-  --font-mono: "Space Mono", monospace;
+:root,
+[data-theme="light"] {
+  --bg: #e6e3da;
+  --surface: #efece4;
+  --text: #003049;
+  --muted: #669bbc;
+  --line: #cdc9bd;
+  --accent: #780000;
+  --accent-dim: #c1121f;
 }
 
-body.dark-theme {
-  --bg-color: #282828;
-  --surface-color: #32302f; 
-  --text-primary: #ebdbb2; 
-  --text-secondary: #a89984; 
-  --border-color: #504945;
-  --accent-color: #fabd2f; 
-  --accent-orange: #fe8019; 
-  --accent-green: #b8bb26; 
-  --accent-red: #fb4934; 
+[data-theme="dark"] {
+  --bg: #0b0d0b;
+  --surface: #131612;
+  --text: #d6dacd;
+  --muted: #79836f;
+  --line: #232821;
+  --accent: #6f9a56;
+  --accent-dim: #3a5a34;
+}
+
+/* 
+   --font-mono  -> machine voice
+   --font-secondary -> human voice
+   --font-main -> main font for headings
+*/
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-secondary: "Orbitron", Arial, sans-serif;
+  --font-main: "Space Grotesk", Arial, sans-serif;
+  --nav-h: 4rem; /* height of the navbar */
 }

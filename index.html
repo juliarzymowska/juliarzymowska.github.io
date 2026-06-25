@@ -1,149 +1,180 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png" />
+    <!-- Favicon -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/favicon_io/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon_io/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon_io/favicon-16x16.png"
+    />
     <link rel="manifest" href="assets/favicon_io/site.webmanifest" />
-    <title>JRZ | Personal Page</title>
+    <!-- Title -->
+    <title>Julia Rzymowska</title>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space%20Grotesk:wght@400;700&display=swap&family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/variables.css" />
   </head>
+
   <body>
-    <div class="app-container">
-      <aside class="profile-sidebar h-card">
-        <div class="profile-image">
-          <img class="u-photo" src="assets/profile.jpg" alt="My Profile" />
-        </div>
-        <h1 class="p-name">
-          <a class="u-url" rel="me" href="#">Julia 'Julina' Rzymowska</a>
-        </h1>
-        <p class="p-note">Reinventing the wheel just (slightly) worse...</p>
-        <div class="status-badge">CS student @ AGH University of Krakow</div>
-        <div class="status-badge"><b>email:</b> juliarzymowska9@gmail.com</div>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="#about">[ ABOUT ME ]</a></li>
+        <li><a href="#projects">[ PROJECTS ]</a></li>
+        <!-- <li><a href="#play">[ PLAY ]</a></li> -->
+        <li><a href="#contact">[ CONTACT ]</a></li>
+      </ul>
+      <button id="theme-toggle">[ LIGHT ]</button>
+    </nav>
 
-        <div class="social-links">
-          <a href="https://github.com/juliarzymowska" rel="me" target="_blank"
-            >[ GitHub ]</a
-          >
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <canvas id="hero-canvas"></canvas>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About"
+        >V Keep scrolling V</a
+      >
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h1>About me</h1>
+      <ul class="about-list">
+        <li>
+          <strong>Hi, I'm Julia!</strong>
+          I'm Computer Science student from the Faculty of Computer Science at
+          the AGH University of Krakow.
+        </li>
+        <li>
+          <strong>Hobbies:</strong>
+          I enjoy coding, listening to music, reading books, playing computer
+          games and going out for walks.
+        </li>
+        <li>
+          <strong>Future projects/ideas/TODO:</strong>
+          making my own home server, learning more about arduino, pursuing my
+          knowledge in ML, ...
+        </li>
+        <li>
+          <strong>Programming languages I work with:</strong>
+          <p style="text-align: center">
+            <img
+              src="https://skillicons.dev/icons?i=bash,cpp,css,elixir,html,java,latex,rust,py&perline=5"
+              alt="Some of the programming Languages I know"
+            />
+          </p>
+        </li>
+        <li>
+          <strong>Tools and Technologies I use:</strong>
+          <p style="text-align: center">
+            <img
+              src="https://skillicons.dev/icons?i=git,github,gradle,fastapi,linux,sklearn,sqlite,vim,vite&perline=5"
+              alt="Technologies and Tools I use"
+            />
+          </p>
+        </li>
+      </ul>
+      <a href="#projects" class="scroll-cue" aria-label="Scroll to Projects"
+        >V</a
+      >
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <ul class="project-list">
+        <li>
           <a
-            href="https://www.linkedin.com/in/julia-rzymowska-aa9378384"
-            rel="me"
+            href="https://github.com/juliarzymowska/Darwin_World_Simulation_2025"
+            class="project-row"
             target="_blank"
-            >[ LinkedIn ]</a
+            rel="noopener"
           >
-          <a href="https://discord.com/users/1julina1" target="_blank"
-            >[ Discord ]</a
+            <span class="project-glyph">></span>
+            <span class="project-name">darwin-world-simulation</span>
+            <span class="project-desc"
+              >predator-prey evolution simulation in Java</span
+            >
+            <span class="project-year">2025</span>
+            <span class="project-ext">[ open link ]</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://github.com/juliarzymowska/mustui"
+            class="project-row"
+            target="_blank"
+            rel="noopener"
           >
-        </div>
-      </aside>
-      <div class="content-wrapper">
-        <nav class="top-nav">
-          <ul>
-            <li><a href="#about">/about</a></li>
-            <li><a href="#setup">/setup</a></li>
-            <li><a href="#favourites">/favourites</a></li>
-            <li><a href="#projects">/projects</a></li>
-          </ul>
-          <button id="theme-toggle">[ 🌙 Dark ]</button>
-        </nav>
+            <span class="project-glyph">></span>
+            <span class="project-name">mustui</span>
+            <span class="project-desc"
+              >a simple music player tui created in Rust</span
+            >
+            <span class="project-year">2026</span>
+            <span class="project-ext">[ open link ]</span>
+          </a>
+        </li>
+      </ul>
+      <a href="#contact" class="scroll-cue" aria-label="Scroll to Contact">V</a>
+    </section>
 
-        <main class="bento-grid">
-          <section id="about" class="bento-item span-two">
-            <h2>About me</h2>
-            <ul class="brutalist-list">
-              <li>
-                <strong>Hi, I'm Julia!</strong>
-                I'm Computer Science student from the Faculty of Computer
-                Science at the AGH University of Krakow.
-              </li>
-              <li>
-                <strong>Hobbies:</strong>
-                I enjoy coding, listening to music, reading books, playing
-                computer games, going out for walks.
-              </li>
-              <li>
-                <strong>Future projects/ideas/TODO:</strong>
-                making my own home server, learning more about arduino, learning
-                rust and erlang&elixir, pursuing my knowledge in ML, ...
-              </li>
-              <li>
-                <strong>Languages that I know:</strong>
-                <p style="text-align: center;">
-                    <img
-                      src="https://skillicons.dev/icons?i=bash,c,cpp,css,html,java,latex,md,py&perline=5" alt="Programming Languages I know"
-                    />
-                </p>
-              </li>
-              <li>
-                <strong>Technologies I worked with:</strong>
-                <p style="text-align: center;">
-                    <img
-                      src="https://skillicons.dev/icons?i=cmake,emacs,git,github,gradle,idea,linux,pycharm,vim,vscode&perline=5" alt="Technologies and Tools I use"
-                    />
-                </p>
-              </li>
-            </ul>
-          </section>
+    <!-- PLAY -->
+    <!-- <section id="play" class="section"> -->
+    <!--
+        TODO: ASCII Snake game.
+      -->
+    <!-- </section> -->
 
-          <section id="setup" class="bento-item">
-            <h2>My current setup</h2>
-            <p>
-              Currently I'm using <b>Linux Fedora 42</b> (looking forward to
-              update to CachyOS).
-            </p>
-            <ul class="brutalist-list">
-              <li>Shell: bash</li>
-              <li>DE: KDE Plasma (currently using with Krokhnite as a WM)</li>
-              <li>Host: Dell XPS 15</li>
-              <li>CPU: 13th Gen Intel(R) Core(TM) i7-13700H (20) @ 5.00 GHz</li>
-              <li>
-                GPU: NVIDIA GeForce RTX 4050 Max-Q / Mobile [Discrete] <br />
-                Intel Iris Xe Graphics @ 1.50 GHz [Integrated]
-              </li>
-              <li>RAM: 16GB</li>
-              <li>Terminal: Alacritty</li>
-            </ul>
-          </section>
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-links">
+        <li>
+          <a
+            href="https://linkedin.com/in/julia-rzymowska"
+            target="_blank"
+            rel="noopener"
+            >[ LINKEDIN ]</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://github.com/juliarzymowska"
+            target="_blank"
+            rel="noopener"
+            >[ GITHUB ]</a
+          >
+        </li>
+        <li>
+          <a href="mailto:juliarzymowska9@gmail.com">[ EMAIL ]</a>
+        </li>
+      </ul>
+      <p class="copyright">&copy; 2026 Julia Rzymowska</p>
+    </footer>
 
-          <section id="favourites" class="bento-item">
-            <h2>My favourite items</h2>
-            <p>
-              I appreciate tactile, minimalist tools that help me stay focused
-              on my learning journey.
-            </p>
-            <ul class="brutalist-list">
-              <li>Fountain Pen: Lamy Allstar</li>
-              <li>Mechanical pencil: Rotring 600, Uni KuruToga</li>
-              <li>IEM of choice: 7Hz G1</li>
-              <li>Tablet: Samsung Galaxy Tab S8</li>
-            </ul>
-          </section>
-          <section id="projects" class="bento-item span-two">
-            <h2>Projects</h2>
-            <p>Other projects are available on github!</p>
-            <div class="social-links">
-              <a href="https://github.com/juliarzymowska/Darwin_World_Simulation_2025" target="_blank">[ Darwin World Simulation made in Java ]</a>
-            </div>
-          </section>
-        </main>
-        <footer class="brutalist-footer">
-          <p>STATUS: ONLINE // HANDCRAFTED WITH RAW HTML & CSS</p>
-          <p>© 2026 juliarzymowska.</p>
-        </footer>
-      </div>
-    </div>
-
-    <script src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
