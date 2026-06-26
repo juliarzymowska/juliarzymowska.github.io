@@ -1,3 +1,7 @@
+@import "variables.css";
+@import "components.css";
+@import "shared.css";
+
 /* RESET */
 *,
 *::before,
@@ -7,12 +11,7 @@
   box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
+/* BODY */
 body {
   font-family: var(--font-mono);
   background-color: var(--bg);
@@ -23,277 +22,17 @@ body {
     color 0.25s;
 }
 
-/* NAVBAR */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  height: var(--nav-h);
-  padding: 0 2rem;
-
-  background-color: var(--bg);
-  transition: background-color 0.25s;
-}
-
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 2rem;
-}
-
-.nav-links a,
-#theme-toggle {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.nav-links a:hover,
-#theme-toggle:hover {
-  color: var(--accent);
-}
-
-#theme-toggle {
-  background: none;
-  border: none;
-  padding: 0.3rem 0.7rem;
-  cursor: pointer;
-  letter-spacing: 0.1em;
-}
-
-.logo {
-  font-family: var(--font-main);
-  font-size: 1.75rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-
-  color: var(--accent);
-  text-decoration: none;
-  transition: color 0.15s;
-  white-space: nowrap;
-}
-
-.logo:hover {
-  color: var(--accent-dim);
-}
-
-/* HERO */
-.hero {
-  height: 100vh;
-  position: relative;
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-
-#hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 95%;
-  padding: 1vh;
-  display: block;
-  cursor: default;
-}
-
-/* SCROLL CUE */
-.scroll-cue {
-  display: block;
-  text-align: center;
-  font-size: 2rem;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.scroll-cue:hover {
-  color: var(--accent);
-}
-
-.hero .scroll-cue {
-  position: absolute;
-  bottom: 1vh;
-  left: 50%;
-  z-index: 1;
-  animation: nudge-hero 2s ease-in-out infinite;
-}
-
-.section .scroll-cue {
-  margin-top: 4vh;
-  padding-bottom: 0.5rem;
-  animation: nudge 2s ease-in-out infinite;
-}
-
-@keyframes nudge-hero {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(6px);
-  }
-}
-
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
-}
-
+/* @media RESPONSIVE */
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue {
     animation: none;
   }
-  .hero .scroll-cue {
-    transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-}
-
-/* SECTIONS */
-.section {
-  width: 100%;
-  padding: 1vh 8vw;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: var(--nav-h);
-}
-
-.section h1,
-.section h2 {
-  font-family: var(--font-secondary);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  text-align: center;
-
-  width: fit-content;
-  margin: 0 auto 3rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--accent);
-}
-
-/* ABOUT LIST */
-.about-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  max-width: 65rem;
-  margin: 0 auto;
-}
-
-.about-list li {
-  font-family: var(--font-main);
-  font-size: 1.5rem;
-  line-height: 1.75;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.about-list li:last-child {
-  border-bottom: none;
-}
-
-.about-list strong {
-  display: block;
-  font-family: var(--font-secondary);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.4rem;
-}
-
-.about-list img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-top: 0.75rem;
-}
-
-/* PROJECT LIST */
-.project-list {
-  list-style: none;
-  max-width: 65rem;
-  margin: 0 auto;
-}
-
-.project-list li {
-  border-bottom: 1px solid var(--line);
-}
-
-.project-list li:last-child {
-  border-bottom: none;
-}
-
-/* grid: glyph | name | description | year | arrow */
-.project-row {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr auto auto auto;
-  gap: 0 2rem;
-  align-items: center;
-  padding: 1.25rem 0;
-  text-decoration: none;
-  color: var(--text);
-  transition: color 0.15s;
-}
-
-.project-row:hover {
-  color: var(--accent);
-}
-.project-row:hover .project-desc,
-.project-row:hover .project-year {
-  color: var(--accent-dim);
-}
-.project-row:hover .project-glyph,
-.project-row:hover .project-ext {
-  color: var(--accent);
-}
-
-.project-glyph {
-  color: var(--accent);
-}
-
-.project-name {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.project-desc {
-  font-size: 0.875rem;
-  color: var(--muted);
-  transition: color 0.15s;
-}
-
-.project-year {
-  font-size: 0.75rem;
-  color: var(--muted);
-  letter-spacing: 0.1em;
-  transition: color 0.15s;
-}
-
-.project-ext {
-  color: var(--muted);
-  transition: color 0.15s;
 }
 
 @media (max-width: 600px) {
@@ -304,53 +43,6 @@ body {
   .project-desc {
     display: none;
   }
-}
-
-/* FOOTER */
-footer#contact {
-  width: 100%;
-  padding: 6vh 8vw;
-  scroll-margin-top: var(--nav-h);
-}
-
-footer#contact h2 {
-  font-family: var(--font-secondary);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  text-align: center;
-  width: fit-content;
-  margin: 0 auto 3rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--accent);
-}
-
-.contact-links {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.contact-links a {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.contact-links a:hover {
-  color: var(--accent);
-}
-
-/* RESPONSIVE */
-@media (max-width: 600px) {
   .navbar {
     padding: 0 1rem;
   }
