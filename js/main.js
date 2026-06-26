@@ -1,3 +1,5 @@
+import { matrixTransition } from './matrix-transition.js';
+
 // Toggle theme button
 const saved = localStorage.getItem("theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -182,3 +184,16 @@ document.fonts.ready.then(() => {
   init();
   requestAnimationFrame(draw);
 });
+
+// CMATRIX transition on internal navigation
+if (!REDUCED) {
+  document.querySelectorAll('.nav-links a[href^="#"], .scroll-cue[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      // Scroll happens under the overlay, revealed when it fades out
+      matrixTransition(() => target.scrollIntoView({ behavior: 'instant' }));
+    });
+  });
+}
