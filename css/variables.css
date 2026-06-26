@@ -21,11 +21,12 @@
 
 /* 
    --font-mono  -> machine voice
-   --font-prose -> human voice
+   --font-secondary -> human voice
+   --font-main -> main font for headings
 */
 :root {
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-secondary: "Syne Mono", Arial, sans-serif;
-  --font-main: "Cormorant Garamond", Arial, sans-serif;
-  --nav-h: 4rem;
+  --font-secondary: "Orbitron", Arial, sans-serif;
+  --font-main: "Space Grotesk", Arial, sans-serif;
+  --nav-h: 4rem; /* height of the navbar */
 }
